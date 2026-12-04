@@ -103,10 +103,16 @@ the exact command sequence.
 - [`.codetelemetry/`](.codetelemetry) holds the intended production policy:
   `grader.json`, `gate.json` and `ruleset.json`. The demo PRs were graded by
   a shared smoke gate with a threshold of 70. The checked-in `gate.json`
-  describes a stricter dedicated gate with a threshold of 100. The repository
-  variable `CODETELEMETRY_GATE_ID` now points at a new gate, set up for that
-  stricter policy. That gate, not the smoke gate, will grade new PRs once the
-  workflow is re-enabled.
+  describes a stricter gate with a threshold of 100. Since 2026-12-01 the
+  repository variable `CODETELEMETRY_GATE_ID` points at the gate of the
+  **CodeTelemetry Public** workspace, which also grades
+  [grader-issue-lab](https://github.com/CodeTelemetry/grader-issue-lab). The
+  six Hotrod checks are published there (Grader policy version 4), limited
+  to this repository. That gate, not the smoke gate, will grade new PRs once
+  the workflow is re-enabled. The workspace's two organization checks
+  (`make org-lint` and `make org-unit`) apply to every repository it grades,
+  so they apply here too. This repository does not define those two targets
+  yet, so a PR cannot reach the threshold of 100 until it does.
 - [`.signadot/codetelemetry-sandbox.yaml`](.signadot/codetelemetry-sandbox.yaml)
   is the sandbox template. It forks `frontend` and `location` onto an image
   built from the tested commit.

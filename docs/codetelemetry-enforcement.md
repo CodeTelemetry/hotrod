@@ -12,10 +12,15 @@ that maintainer validation; missing evidence does not pass automatically.
    linked-before-push support, then release the companion public MCP schema.
    A client that refuses a linked `beforePush` check must be upgraded; do not
    remove the property to make a save succeed.
-2. Use a dedicated Hotrod governance workspace. Review and save the six checks
-   in `.codetelemetry/grader.json`, with the recorded repository identity
-   `hotrod`. Publish the exact reviewed revision. Do not combine this policy
-   with unrelated repositories' optional checks.
+2. Use the CodeTelemetry Public workspace, shared with
+   `CodeTelemetry/grader-issue-lab`. Review and save the six checks in
+   `.codetelemetry/grader.json`, with the recorded repository identity
+   `hotrod`, so they apply only to this repository. Publish the exact reviewed
+   revision (published as Grader policy version 4 on 2026-12-01). The
+   workspace's organization checks apply to every repository it grades; its
+   task checks apply only to pull requests that close a grader-issue-lab issue.
+   Add `make org-lint` and `make org-unit` targets here before re-enabling the
+   gate: without them no pull request can reach the threshold.
 3. Configure that workspace with `.codetelemetry/gate.json`: threshold 100,
    missing score fails, complexity discounts off, required-before-push on.
    Each check has weight 1, is enabled and required, with no applicability or
